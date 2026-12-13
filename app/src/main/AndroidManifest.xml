@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.musemultiaccount.app">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MuseMultiAccount">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- One WebView activity subclass per account slot. Each runs in its
+             own process so its WebView data directory (cookies/storage) is
+             fully separate from the other accounts. -->
+        <activity
+            android:name=".WebViewAcc1Activity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:process=":acc1" />
+        <activity
+            android:name=".WebViewAcc2Activity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:process=":acc2" />
+        <activity
+            android:name=".WebViewAcc3Activity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:process=":acc3" />
+        <activity
+            android:name=".WebViewAcc4Activity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:process=":acc4" />
+        <activity
+            android:name=".WebViewAcc5Activity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:process=":acc5" />
+
+        <activity
+            android:name=".WebViewAcc6Activity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:process=":acc6" />
+        <activity
+            android:name=".WebViewAcc7Activity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:process=":acc7" />
+        <activity
+            android:name=".WebViewAcc8Activity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:process=":acc8" />
+        <activity
+            android:name=".WebViewAcc9Activity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:process=":acc9" />
+        <activity
+            android:name=".WebViewAcc10Activity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:process=":acc10" />
+
+        <!-- AndroidX Startup: library manifests are not merged by the manual
+             build, so declare the provider + initializers explicitly.
+             Without it EmojiCompat / ProcessLifecycle / ProfileInstaller
+             never initialize. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="com.musemultiaccount.app.androidx-startup"
+            android:exported="false">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                android:value="androidx.startup" />
+            <meta-data
+                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                android:value="androidx.startup" />
+            <meta-data
+                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+                android:value="androidx.startup" />
+        </provider>
+    </application>
+</manifest>

@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paper">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="132dp">
+
+            <!-- Header: three-dot mark + Light/Dark toggle -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:background="@drawable/avatar_circle"
+                    android:backgroundTint="@color/mark_dark" />
+
+                <View
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/avatar_circle"
+                    android:backgroundTint="@color/mark_mid" />
+
+                <View
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/avatar_circle"
+                    android:backgroundTint="@color/mark_light" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:id="@+id/themeToggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:background="@drawable/chip_bg"
+                    android:clickable="true"
+                    android:contentDescription="Toggle light or dark mode"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp">
+
+                    <ImageView
+                        android:id="@+id/themeIcon"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_moon"
+                        android:tint="@color/ink" />
+
+                    <TextView
+                        android:id="@+id/themeLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="@font/libre_franklin"
+                        app:fontFamily="@font/libre_franklin"
+                        android:text="Dark"
+                        android:textColor="@color/ink"
+                        android:textFontWeight="600"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/fraunces"
+                app:fontFamily="@font/fraunces"
+                android:text="Muse Multi-Account"
+                android:textColor="@color/ink"
+                android:textFontWeight="600"
+                android:textSize="34sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/libre_franklin"
+                app:fontFamily="@font/libre_franklin"
+                android:lineSpacingMultiplier="1.25"
+                android:text="One app for all your Muse accounts. Tap an account to switch. Each account stays signed in separately."
+                android:textColor="@color/ink_soft"
+                android:textSize="15sp" />
+
+            <!-- Continue: most recently opened account -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/continueCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/btn"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:id="@+id/continueAvatar"
+                        android:layout_width="58dp"
+                        android:layout_height="58dp"
+                        android:background="@drawable/avatar_lg"
+                        android:fontFamily="@font/fraunces"
+                        app:fontFamily="@font/fraunces"
+                        android:gravity="center"
+                        android:text="A"
+                        android:textColor="@color/white"
+                        android:textFontWeight="700"
+                        android:textSize="26sp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/jetbrains_mono"
+                            app:fontFamily="@font/jetbrains_mono"
+                            android:letterSpacing="0.14"
+                            android:text="CONTINUE"
+                            android:textColor="@color/btn_ink"
+                            android:textFontWeight="600"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/continueName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/fraunces"
+                            app:fontFamily="@font/fraunces"
+                            android:maxLines="1"
+                            android:textColor="@color/btn_ink"
+                            android:textFontWeight="600"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:id="@+id/continueMeta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/jetbrains_mono"
+                            app:fontFamily="@font/jetbrains_mono"
+                            android:maxLines="1"
+                            android:textColor="@color/btn_ink"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_right"
+                        android:tint="@color/btn_ink" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Section label + slot indicator -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/jetbrains_mono"
+                    app:fontFamily="@font/jetbrains_mono"
+                    android:letterSpacing="0.12"
+                    android:text="MY ACCOUNTS"
+                    android:textColor="@color/muted"
+                    android:textFontWeight="600"
+                    android:textSize="12sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:id="@+id/slotDots"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    android:id="@+id/countLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="@font/jetbrains_mono"
+                    app:fontFamily="@font/jetbrains_mono"
+                    android:textFontWeight="400"
+                    android:text="0/10"
+                    android:textColor="@color/muted"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/accountList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/emptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/line"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="22dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fraunces"
+                        app:fontFamily="@font/fraunces"
+                        android:text="No accounts yet."
+                        android:textColor="@color/ink"
+                        android:textFontWeight="600"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/libre_franklin"
+                        app:fontFamily="@font/libre_franklin"
+                        android:lineSpacingMultiplier="1.3"
+                        android:text="Add your first Muse account, sign in once inside the app, then switch between accounts with one tap."
+                        android:textColor="@color/ink_soft"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="@font/libre_franklin"
+                        app:fontFamily="@font/libre_franklin"
+                        android:lineSpacingMultiplier="1.45"
+                        android:text="1  Tap Add account below.\n2  Enter the account name and email.\n3  Tap an account to open Muse.\n4  Sign in inside the app. Each account session is stored separately, up to 10 accounts."
+                        android:textColor="@color/ink"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Pinned bottom bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@color/surface"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="18dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/addButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:textFontWeight="700"
+            android:fontFamily="@font/libre_franklin"
+            app:fontFamily="@font/libre_franklin"
+            android:text="Add account"
+            android:textSize="16sp"
+            app:cornerRadius="28dp"
+            app:icon="@drawable/ic_add"
+            app:iconGravity="textStart"
+            app:iconTint="@color/btn_ink" />
+
+        <TextView
+            android:id="@+id/slotNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/jetbrains_mono"
+            app:fontFamily="@font/jetbrains_mono"
+            android:textFontWeight="400"
+            android:gravity="center"
+            android:text="10 of 10 slots available"
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+</FrameLayout>

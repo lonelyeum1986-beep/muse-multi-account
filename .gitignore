@@ -1,0 +1,8 @@
+build/
+libs/
+fonts-src/
+*.apk
+*.apk.idsig
+local.properties
+*.keystore
+*.jks
