@@ -72,7 +72,10 @@ class MainActivity : AppCompatActivity() {
             ThemeStore.toggle(this)
             // AppCompat recreates the activity when the night mode changes.
         }
+        // Tap the footer to check for updates manually.
+        slotNote.setOnClickListener { UpdateChecker.checkManually(this) }
         refresh()
+        UpdateChecker.checkAutomatically(this)
     }
 
     override fun onResume() {
@@ -136,11 +139,12 @@ class MainActivity : AppCompatActivity() {
             accounts.isEmpty() -> "Add your first account"
             else -> "Add account"
         }
-        slotNote.text = if (full) {
-            "Delete an account to add a new one"
-        } else {
-            "${AccountStore.MAX_ACCOUNTS - accounts.size} of ${AccountStore.MAX_ACCOUNTS} accounts"
+        val version = try {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (e: Exception) {
+            null
         }
+        slotNote.text = "Version ${version ?: "?"} · tap to check for updates"
     }
 
     private fun bindAvatar(avatar: TextView, account: Account) {

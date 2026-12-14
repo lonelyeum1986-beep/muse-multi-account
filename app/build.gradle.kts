@@ -11,8 +11,8 @@ android {
         applicationId = "com.musemultiaccount.app"
         minSdk = 28
         targetSdk = 34
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 7
+        versionName = "2.5"
     }
 
     buildTypes {

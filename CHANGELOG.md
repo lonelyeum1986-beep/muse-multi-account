@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5 — 2026-12-14
+- Fix attachment (+) button doing nothing: implement the WebView
+  file chooser so photos/files can be picked and sent (multi-select
+  supported).
+- In-app update check: the app checks GitHub Releases (daily, or tap
+  the footer) and can download and install a newer version directly.
+
 ## 2.4 — 2026-12-12
 - Avatar initial, email, and footer slot typography aligned with the
   design mockup.

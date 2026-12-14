@@ -6,9 +6,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -41,6 +43,7 @@ open class WebViewActivity : AppCompatActivity() {
         const val EXTRA_EMAIL = "email"
         const val EXTRA_SLOT = "slot"
         const val EXTRA_ACCOUNTS_JSON = "accounts_json"
+        private const val FILE_CHOOSER_REQUEST = 1001
 
         /**
          * A desktop-style Chrome user agent without the WebView ("wv") token,
@@ -72,6 +75,7 @@ open class WebViewActivity : AppCompatActivity() {
     private lateinit var container: FrameLayout
     private lateinit var progressBar: ProgressBar
     private var accounts: List<Account> = emptyList()
+    private var filePathCallback: ValueCallback<Array<Uri>>? = null
     private var currentName: String = ""
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -210,6 +214,37 @@ open class WebViewActivity : AppCompatActivity() {
                 return true
             }
 
+            // The web UI's attachment (+) button uses <input type="file">;
+            // without this the tap does nothing. Open the system picker
+            // (photos/files, multi-select when the page allows it).
+            override fun onShowFileChooser(
+                webView: WebView,
+                filePathCallback: ValueCallback<Array<Uri>>,
+                fileChooserParams: FileChooserParams,
+            ): Boolean {
+                this@WebViewActivity.filePathCallback?.onReceiveValue(null)
+                this@WebViewActivity.filePathCallback = filePathCallback
+                val intent = fileChooserParams.createIntent().apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    if (fileChooserParams.mode == FileChooserParams.MODE_OPEN_MULTIPLE) {
+                        putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                    }
+                }
+                return try {
+                    @Suppress("DEPRECATION")
+                    startActivityForResult(intent, FILE_CHOOSER_REQUEST)
+                    true
+                } catch (e: Exception) {
+                    this@WebViewActivity.filePathCallback = null
+                    Toast.makeText(
+                        this@WebViewActivity,
+                        "No file picker available on this device.",
+                        Toast.LENGTH_LONG,
+                    ).show()
+                    false
+                }
+            }
+
             override fun onCloseWindow(window: WebView) {
                 if (window == popupWebView) closePopup()
             }
@@ -252,6 +287,25 @@ open class WebViewActivity : AppCompatActivity() {
             true
         }
         menu.show()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == FILE_CHOOSER_REQUEST) {
+            val result = if (resultCode == RESULT_OK && data != null) {
+                val clip = data.clipData
+                if (clip != null && clip.itemCount > 0) {
+                    Array(clip.itemCount) { i -> clip.getItemAt(i).uri }
+                } else {
+                    WebChromeClient.FileChooserParams.parseResult(resultCode, data)
+                }
+            } else {
+                null
+            }
+            filePathCallback?.onReceiveValue(result)
+            filePathCallback = null
+        }
     }
 
     override fun onDestroy() {

@@ -94,8 +94,8 @@ def main():
             "--java", GEN,
             "--min-sdk-version", "28",
             "--target-sdk-version", "34",
-            "--version-code", os.environ.get("VERSION_CODE", "2"),
-            "--version-name", os.environ.get("VERSION_NAME", "2.0"),
+            "--version-code", os.environ.get("VERSION_CODE", "7"),
+            "--version-name", os.environ.get("VERSION_NAME", "2.5"),
             "--auto-add-overlay",
             "-R", app_flat]
     for f in flat_zips:
